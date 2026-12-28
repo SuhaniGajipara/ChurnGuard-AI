@@ -6,6 +6,7 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY ml /app/ml
+COPY data /app/data
 COPY backend /app/backend
 
 ENV PYTHONPATH=/app
