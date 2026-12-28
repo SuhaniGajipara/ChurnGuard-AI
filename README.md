@@ -1,6 +1,6 @@
 # ChurnGuard AI
 
-### AI-Powered Customer Churn Prediction & Retention Intelligence Platform
+### AI-Powered Customer Churn Prediction & Retention Intelligence Platform  |  [Live Demo]([url](https://churn-guard-ai-lyart.vercel.app/))
 
 A full-stack Data Science & Machine Learning SaaS application built with **React, TypeScript, Tailwind CSS, Recharts, FastAPI, SQLAlchemy, PostgreSQL, Scikit-learn, XGBoost, Imbalanced-learn, and SHAP**.
 
