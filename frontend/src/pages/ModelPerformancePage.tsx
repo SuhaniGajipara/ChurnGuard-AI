@@ -1,13 +1,47 @@
 import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getModelPerformance } from '../services/api';
+import { ChartSkeleton, ColdStartBanner } from '../components/Skeleton';
 
 export default function ModelPerformancePage() {
   const [perf, setPerf] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [slowLoad, setSlowLoad] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    getModelPerformance().then(setPerf).catch(() => {});
+    let active = true;
+    const timer = setTimeout(() => { if (active) setSlowLoad(true); }, 3000);
+    getModelPerformance()
+      .then((res) => { if (active) setPerf(res); })
+      .catch(() => { if (active) setError('Unable to load model performance metrics from backend.'); })
+      .finally(() => {
+        clearTimeout(timer);
+        if (active) { setLoading(false); setSlowLoad(false); }
+      });
+    return () => { active = false; clearTimeout(timer); };
   }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold text-[#0f1c3f]">Model Performance &amp; Comparison</h1>
+          <p className="text-sm text-slate-500">Loading evaluation metrics and curves…</p>
+        </div>
+        {slowLoad && <ColdStartBanner />}
+        <ChartSkeleton height="h-80" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ChartSkeleton height="h-72" />
+          <ChartSkeleton height="h-72" />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className="card border-rose-200 bg-rose-50 text-rose-700 text-sm">{error}</div>;
+  }
 
   if (!perf?.ready) {
     return (
